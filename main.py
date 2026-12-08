@@ -17,6 +17,10 @@ ENTRY = (
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 160:
+        raise SystemExit(
+            f"entry is {len(ENTRY)} characters; the competition gate is 1-160"
+        )
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     # Write via a temp file and replace, so entry.txt always lands with
